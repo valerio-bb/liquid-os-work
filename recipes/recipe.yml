@@ -35,15 +35,13 @@ modules:
         - firefox
         - firefox-langpacks
 
-  # Tiling a scorrimento (l'ispirazione di Niri): ultima versione compatibile con il GNOME dell'immagine
-  - type: gnome-extensions
-    install:
-      - PaperWM
-
+  # Tiling a scorrimento (l'ispirazione di Niri), dal rilascio ufficiale su GitHub:
+  # su extensions.gnome.org manca ancora la versione per GNOME 51
   - type: script
+    scripts:
+      - paperwm.sh
     snippets:
       - "glib-compile-schemas /usr/share/glib-2.0/schemas"
-      - "test -d /usr/share/gnome-shell/extensions/paperwm@paperwm.github.com"
 
   - type: systemd
     system:
