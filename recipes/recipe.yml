@@ -3,7 +3,7 @@
 # image will be published to ghcr.io/<user>/<name>
 name: liquid-os-work
 # description will be included in the image's metadata
-description: VM desktop
+description: VM desktop - Prova river-classic via RDP
 
 # the base image to build on top of (FROM) and the version tag to use
 base-image: ghcr.io/ublue-os/silverblue-main
@@ -19,20 +19,20 @@ modules:
 
   - type: dnf
     repos:
+      # lamco-rdp-server è in RPM Fusion nonfree
+      nonfree: rpmfusion
       copr:
         - atim/starship
     install:
       packages:
-        # Server RDP
-        - xrdp
-        - xorgxrdp
-        - xrdp-selinux
-        # Desktop: i3 su X11 (sessione creata da xrdp)
-        - i3
-        - i3status
-        - rofi
-        - dunst
-        - xclip
+        # Compositor tiling dinamico (River 0.3 con rivertile)
+        - river-classic
+        - foot
+        - fuzzel
+        - wlr-randr
+        - xdg-desktop-portal-wlr
+        # Server RDP Wayland (licenza BUSL-1.1)
+        - lamco-rdp-server
         # Integrazione Hyper-V (IP visibile in Hyper-V Manager, backup VSS coerenti)
         - hyperv-daemons
         # Strumenti
@@ -43,17 +43,14 @@ modules:
         - firefox
         - firefox-langpacks
 
-  # Configurazione di xrdp, rimozione delle chiavi dall'immagine
   - type: script
-    scripts:
-      - xrdp-setup.sh
+    snippets:
+      - "chmod 0755 /etc/skel/.config/river/init"
+      - "test -x /usr/bin/river && test -f /usr/share/river/init.example"
 
   - type: systemd
     system:
       enabled:
-        - xrdp-firstboot-keys.service
-        - xrdp.service
-        - xrdp-sesman.service
         - hypervkvpd.service
         - hypervvssd.service
 

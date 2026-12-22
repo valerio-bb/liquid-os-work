@@ -1,0 +1,5 @@
+[screencast]
+# Nessuna finestra di scelta: condivide sempre il monitor virtuale di Hyper-V
+# (nome da verificare con: wlr-randr)
+chooser_type=none
+output_name=Virtual-1

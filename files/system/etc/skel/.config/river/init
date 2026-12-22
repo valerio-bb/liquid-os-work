@@ -1,0 +1,18 @@
+#!/bin/sh
+# Avviato da river all'accesso. Copia per gli utenti esistenti:
+#   mkdir -p ~/.config/river && cp /etc/skel/.config/river/init ~/.config/river/ && chmod +x ~/.config/river/init
+
+# 1. Ambiente per i portali e i servizi utente (server RDP compreso)
+export XDG_CURRENT_DESKTOP=river
+systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
+
+# 2. Server RDP (configurare prima l'accesso NLA nella GUI di lamco-rdp-server)
+systemctl --user start app-io.lamco.rdp-server.service
+
+# 3. Scorciatoie aggiuntive
+riverctl map normal Super D spawn fuzzel
+
+# 4. Configurazione di esempio di river-classic: tasti, layout rivertile
+#    (per personalizzare: copiarne il contenuto qui al posto di questa riga)
+. /usr/share/river/init.example
