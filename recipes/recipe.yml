@@ -6,8 +6,8 @@ name: liquid-os-work
 description: VM desktop - PROVA Gnome + PaperWM via RDP
 
 # the base image to build on top of (FROM) and the version tag to use
-base-image: ghcr.io/ublue-os/silverblue-main
-image-version: 45
+base-image: ghcr.io/ublue-os/bluefin-dx
+image-version: stable
 
 # module configuration, executed in order
 # you can include multiple instances of the same module
@@ -18,22 +18,14 @@ modules:
         destination: / # copies files/system/* (* means everything inside it) into your image's root folder /
 
   - type: dnf
-    repos:
-      copr:
-        - atim/starship
     install:
       packages:
-        # Server RDP di GNOME (già nella base: l'installazione non cambia nulla)
+        # Server RDP di GNOME
         - gnome-remote-desktop
-        # Integrazione Hyper-V (IP visibile in Hyper-V Manager, backup VSS coerenti)
+        # Integrazione Hyper-V
         - hyperv-daemons
         # Strumenti
         - micro
-        - starship
-    remove:
-      packages:
-        - firefox
-        - firefox-langpacks
 
   # Tiling a scorrimento (l'ispirazione di Niri), dal rilascio ufficiale su GitHub:
   # su extensions.gnome.org manca ancora la versione per GNOME 51
@@ -54,8 +46,6 @@ modules:
       - notify: true
         scope: system
         install:
-          - org.mozilla.firefox
-          - org.gnome.Loupe
           - com.bitwarden.desktop
       - scope: user
 
