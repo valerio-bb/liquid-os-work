@@ -1,0 +1,20 @@
+#!/usr/bin/bash
+# Genera certificato TLS e chiavi RSA di xrdp per QUESTA macchina.
+# Rigenerare (es. dopo un cambio di nome):
+#   sudo rm /etc/xrdp/key.pem && sudo systemctl restart xrdp-firstboot-keys xrdp
+set -euo pipefail
+umask 027
+
+fqdn="$(hostname -f 2>/dev/null || hostname)"
+
+openssl req -x509 -newkey rsa:3072 -sha256 -days 825 -nodes \
+  -keyout /etc/xrdp/key.pem -out /etc/xrdp/cert.pem \
+  -subj "/CN=${fqdn}" \
+  -addext "subjectAltName=DNS:${fqdn}" \
+  -addext "extendedKeyUsage=serverAuth"
+
+xrdp-keygen xrdp auto
+
+chown root:xrdp /etc/xrdp/key.pem /etc/xrdp/rsakeys.ini
+chmod 0640 /etc/xrdp/key.pem /etc/xrdp/rsakeys.ini
+chmod 0644 /etc/xrdp/cert.pem
