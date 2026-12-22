@@ -3,7 +3,7 @@
 # image will be published to ghcr.io/<user>/<name>
 name: liquid-os-work
 # description will be included in the image's metadata
-description: VM desktop
+description: VM desktop - PROVA Gnome + PaperWM via RDP
 
 # the base image to build on top of (FROM) and the version tag to use
 base-image: ghcr.io/ublue-os/silverblue-main
@@ -23,16 +23,8 @@ modules:
         - atim/starship
     install:
       packages:
-        # Server RDP
-        - xrdp
-        - xorgxrdp
-        - xrdp-selinux
-        # Desktop: i3 su X11 (sessione creata da xrdp)
-        - i3
-        - i3status
-        - rofi
-        - dunst
-        - xclip
+        # Server RDP di GNOME (già nella base: l'installazione non cambia nulla)
+        - gnome-remote-desktop
         # Integrazione Hyper-V (IP visibile in Hyper-V Manager, backup VSS coerenti)
         - hyperv-daemons
         # Strumenti
@@ -43,17 +35,19 @@ modules:
         - firefox
         - firefox-langpacks
 
-  # Configurazione di xrdp, rimozione delle chiavi dall'immagine
+  # Tiling a scorrimento (l'ispirazione di Niri): ultima versione compatibile con il GNOME dell'immagine
+  - type: gnome-extensions
+    install:
+      - PaperWM
+
   - type: script
-    scripts:
-      - xrdp-setup.sh
+    snippets:
+      - "glib-compile-schemas /usr/share/glib-2.0/schemas"
+      - "test -d /usr/share/gnome-shell/extensions/paperwm@paperwm.github.com"
 
   - type: systemd
     system:
       enabled:
-        - xrdp-firstboot-keys.service
-        - xrdp.service
-        - xrdp-sesman.service
         - hypervkvpd.service
         - hypervvssd.service
 
@@ -63,6 +57,7 @@ modules:
         scope: system
         install:
           - org.mozilla.firefox
+          - org.gnome.Loupe
           - com.bitwarden.desktop
       - scope: user
 

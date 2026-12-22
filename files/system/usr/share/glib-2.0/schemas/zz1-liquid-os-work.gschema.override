@@ -1,0 +1,7 @@
+# PaperWM attiva per tutti gli utenti (ognuno può disattivarla da Estensioni)
+[org.gnome.shell]
+enabled-extensions=['paperwm@paperwm.github.com']
+
+# Meno lavoro per la CPU in RDP (nessuna GPU nella VM)
+[org.gnome.desktop.interface]
+enable-animations=false
